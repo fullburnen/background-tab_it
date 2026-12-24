@@ -12,6 +12,8 @@
     },
 
     "permissions": [
-        "contextMenus"
+        "contextMenus",
+		"tabs",
+		"tabGroups"
     ]
 }
