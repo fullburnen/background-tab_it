@@ -15,5 +15,14 @@
         "contextMenus",
 		"tabs",
 		"tabGroups"
-    ]
+    ],
+
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "@background-tab_it",
+			"data_collection_permissions": {
+				"required": ["none"]
+			}
+		}
+	}
 }
