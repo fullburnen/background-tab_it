@@ -16,11 +16,20 @@ browser.contextMenus.create({
     contexts: [ "link" ],
 });
 
-browser.contextMenus.onClicked.addListener( ( info, tab ) => {
+browser.contextMenus.onClicked.addListener( async ( info, tab ) => {
     if ( info.menuItemId === "background-tab_link" ) {
-        var new_tab = browser.tabs.create({
+		var [current_tab] = await browser.tabs.query( { active: true, lastFocusedWindow: true } );
+        var new_tab = await browser.tabs.create({
             url: info.linkUrl,
             active: false
         });
+		if ( browser.tabs.group ) {
+			if ( current_tab.groupId !== browser.tabGroups.TAB_GROUP_ID_NONE ) {
+				await browser.tabs.group( { groupId: current_tab.groupId, tabIds: [new_tab.id] } );
+			}
+			else {
+				browser.tabs.ungroup( new_tab.id );
+			}
+		}
     }
 });
